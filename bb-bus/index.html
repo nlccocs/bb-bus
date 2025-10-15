@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB Bus Ticket Booking</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+	background-color: lightgreen;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px black;
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      background: #5563DE;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #3846a3;
+    }
+
+    .summary {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 5px;
+      background: #f0f0f0;
+      display: none;
+    }
+
+    .summary h3 {
+      margin-top: 0;
+      color: #333;
+    }
+.popup-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bus Ticket Booking</h2>
+    <form name="ticket" id="ticketForm"  method="post" action="./dis.php">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="fname" placeholder="Enter your name" >
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" >
+	 
+	<label for="Phone">Phone Number</label>
+      <input type="Phone" id="Phone" name="phnum" placeholder="Enter your Phone Number" >
+      
+	<label for="dept">From</label>
+      <select id="dept" name="dept" >
+        <option value="">Select Departure</option>
+        <option>Chennai</option>
+        <option>Vriddchalam</option>
+        <option>Madurai</option>
+        <option>Salem</option>
+      </select>
+
+      <label for="des">To</label>
+      <select id="des" name ="des" >
+        <option value="">Select Destination</option>
+        <option>Chennai</option>
+        <option>Vriddchalam</option>
+        <option>Madurai</option>
+        <option>Salem</option>
+      </select>
+
+      <label for="date">Travel Date</label>
+      <input type="date" id="date" name="traveldate" >
+
+      <label for="seats">Number of Seats</label>
+      <input type="number" id="seats" name="seat" min="1" max="50" >
+
+      <button type="submit" id ="submit">Book Ticket</button>
+    </form>
+   
+  </div>
+<!-- <div id="popup" class="popup-overlay">
+    <div class="popup-content">
+        <h2>BB Bus Thank You!</h2>
+        <p>Your Bus Confirm have been successfully submitted.</p>
+        <button id="closePopup">Close</button>
+    </div>
+</div> -->
+
+  <script>
+/*
+    document.getElementById('ticketForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const dept = document.getElementById('dept').value;
+      const des = document.getElementById('des').value;
+      const date = document.getElementById('date').value;
+      const seats = document.getElementById('seats').value;
+      const submit = document.getElementById('submit');	
+
+      // Validate route
+      if (dept === des) {
+        alert('Departure and destination cannot be the same.');
+        return;
+      }
+	}
+  
+ // You can add form validation here before showing the popup
+
+    document.getElementById('popup').style.display = 'flex'; // Show the popup
+	alert('Bus ticket Booked')
+});
+
+document.getElementById('closePopup').addEventListener('click', function() {
+    document.getElementById('popup').style.display = 'none'; // Hide the popup
+});*/
+
+/* document.getElementById('ticketForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const dept = document.getElementById('dept').value;
+      const des = document.getElementById('des').value;
+      const date = document.getElementById('date').value;
+      const seats = document.getElementById('seats').value;
+      const submit = document.getElementById('submit');
+      //console.log("Hello");
+
+    const validateForm = function () 
+		{
+		if(name && email && dept && des && date && seats ){
+			submit.addEventListener('click', function(){
+       				alert('Successfully Booked')
+				return true;
+  		 })
+		
+	      } 
+      
+       		else {
+			alert('Fill all fields')
+			return false;
+		}
+	}
+
+validateForm() 
+
+}) */
+
+
+    
+  </script>
+<!-- <footer style="bottom"> BB Bus Ticket Booking </footer> -->
+</body>
+</html>
